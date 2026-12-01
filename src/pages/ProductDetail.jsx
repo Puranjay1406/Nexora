@@ -2,20 +2,17 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Heart, Check, ShoppingCart, Minus, Plus, ChevronLeft, ChevronRight } from "lucide-react";
 import { products } from "../data/products";
-import Stars from "../components/Stars";
+import Reviews, { RatingSummary } from "../components/Reviews";
 import { useWishlist } from "../context/WishlistContext";
 import { useCart } from "../context/CartContext";
-
-// Placeholder reviews — replaced by Firestore data in the Base phase.
-const sampleReviews = [
-  { id: 1, name: "Aarav M.", rating: 5, text: "Does exactly what it promises. Simple and well made." },
-  { id: 2, name: "Priya S.", rating: 4, text: "Genuinely useful in daily life. Would recommend." },
-  { id: 3, name: "Daniel K.", rating: 5, text: "Small thing, big difference. Love the design." },
-];
+import { useReviews } from "../lib/useReviews";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const product = products.find((p) => p.slug === slug);
+
+  // real reviews from signed-in users (nothing is loaded for an unknown product)
+  const { reviews, save: saveReview, remove: removeReview } = useReviews(product ? slug : null);
 
   // which gallery image is showing in the large frame
   const [activeIndex, setActiveIndex] = useState(0);
@@ -43,7 +40,6 @@ export default function ProductDetail() {
 
   const gallery = product.gallery ?? [product.image];
   const mainImage = gallery[activeIndex] ?? gallery[0];
-  const avg = sampleReviews.reduce((s, r) => s + r.rating, 0) / sampleReviews.length;
   const saved = isInWishlist(product.id);
 
   return (
@@ -96,6 +92,8 @@ export default function ProductDetail() {
                   <img
                     src={src}
                     alt={`${product.name} view ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-20 w-full object-cover"
                   />
                 </button>
@@ -110,11 +108,8 @@ export default function ProductDetail() {
           <h1 className="mt-2 font-display text-4xl leading-tight text-ink">{product.name}</h1>
           <p className="mt-3 leading-relaxed text-muted">{product.tagline}</p>
 
-          <div className="mt-4 flex items-center gap-3">
-            <Stars value={avg} />
-            <span className="text-sm text-muted">
-              {avg.toFixed(1)} ({sampleReviews.length} reviews)
-            </span>
+          <div className="mt-4">
+            <RatingSummary reviews={reviews} />
           </div>
 
           <p className="mt-6 font-display text-3xl text-ink">₹{product.price}</p>
@@ -178,19 +173,14 @@ export default function ProductDetail() {
         </div>
       </div>
 
-      {/* REVIEWS */}
-      <section className="mt-20 border-t border-line pt-12">
-        <h2 className="font-display text-2xl text-ink">Customer Reviews</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
-          {sampleReviews.map((r) => (
-            <div key={r.id} className="rounded-lg border border-line bg-sand/40 p-5">
-              <Stars value={r.rating} size={14} />
-              <p className="mt-3 text-sm leading-relaxed text-ink">“{r.text}”</p>
-              <p className="mt-3 text-xs tracking-wide text-muted">— {r.name}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* REVIEWS — keyed by product so the form resets when you open another product */}
+      <Reviews
+        key={slug}
+        slug={slug}
+        reviews={reviews}
+        onSave={saveReview}
+        onRemove={removeReview}
+      />
     </div>
   );
 }

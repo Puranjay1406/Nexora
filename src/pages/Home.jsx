@@ -29,27 +29,35 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="mx-auto max-w-7xl px-6 py-10 md:py-14">
-        <div className="relative overflow-hidden rounded-2xl">
+        {/*
+          The text is always laid over the photo.
+          sm and up: it sits on the photo's empty left wall.
+          Phones: there is no room beside the products, so the banner grows taller,
+          the photo sits at the bottom, and its top fades into a wall-coloured
+          background that the text sits on.
+        */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#d8c7b7] via-[#e6d9cc] via-65% to-[#d3c4ae] sm:bg-none">
           <img
-            src="/images/hero.png"
+            src="/images/hero.webp"
             alt="The NEXORA collection"
-            className="h-[320px] w-full object-cover md:h-[460px]"
+            fetchPriority="high"
+            className="absolute inset-x-0 bottom-0 h-[260px] w-full object-cover object-[85%_center] [mask-image:linear-gradient(to_bottom,transparent,black_3rem)] sm:static sm:h-[340px] sm:object-center sm:[mask-image:none] md:h-[460px]"
           />
-          <div className="absolute inset-0 flex items-center">
-            <div className="px-8 md:px-14 max-w-md">
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-5xl">
+          <div className="relative px-7 pb-[190px] pt-9 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-0">
+            <div className="sm:max-w-md sm:px-8 md:px-14">
+              <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-4xl md:text-5xl">
                 Everyday Essentials,
                 <br />
                 Smarter Living.
               </h1>
-              <p className="mt-5 max-w-sm leading-relaxed text-muted">
+              <p className="mt-4 leading-relaxed text-ink/75 sm:mt-5 sm:max-w-[15rem] sm:text-muted md:max-w-[17rem] lg:max-w-sm">
                 Five thoughtfully designed products that bring convenience,
                 style, and efficiency to your daily life.
               </p>
 
               <a
                 href="#collection"
-                className="mt-7 inline-flex items-center gap-2 rounded-md bg-ink px-7 py-3 text-sm font-medium text-cream transition hover:opacity-90"
+                className="mt-6 inline-flex items-center gap-2 rounded-md bg-ink px-7 py-3 text-sm font-medium text-cream transition hover:opacity-90 sm:mt-7"
               >
                 Explore Collection <ArrowRight size={16} />
               </a>

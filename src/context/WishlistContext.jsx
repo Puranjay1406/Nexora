@@ -1,9 +1,30 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const WishlistContext = createContext(null);
 
+const STORAGE_KEY = "nexora.wishlist";
+
+// read the saved wishlist; anything missing or malformed falls back to empty
+function loadWishlist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved.filter(Number.isInteger) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function WishlistProvider({ children }) {
-  const [items, setItems] = useState([]); // array of product ids
+  const [items, setItems] = useState(loadWishlist); // array of product ids
+
+  // keep the wishlist across refreshes and return visits
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // storage unavailable (e.g. private mode) — the wishlist still works for this visit
+    }
+  }, [items]);
 
   const toggleWishlist = (id) =>
     setItems((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
