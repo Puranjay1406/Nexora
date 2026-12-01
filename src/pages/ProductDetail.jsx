@@ -53,7 +53,16 @@ export default function ProductDetail() {
         {/* Gallery */}
         <div>
           <div className="relative overflow-hidden rounded-xl bg-sand">
-            <img src={mainImage} alt={product.name} className="h-[460px] w-full object-cover" />
+            {/*
+              The photos come in different shapes (tall, square, wide), so the whole
+              photo is shown (object-contain) rather than cropped to fill the box.
+              Any space left over shows the box's sand background.
+            */}
+            <img
+              src={mainImage}
+              alt={product.name}
+              className="h-[460px] w-full object-contain md:h-[520px]"
+            />
 
             {gallery.length > 1 && (
               <>
@@ -78,7 +87,7 @@ export default function ProductDetail() {
             )}
           </div>
           {gallery.length > 1 && (
-            <div className="mt-4 grid grid-cols-4 gap-3">
+            <div className="mt-4 grid grid-cols-5 gap-3">
               {gallery.map((src, i) => (
                 <button
                   key={i}

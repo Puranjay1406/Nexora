@@ -30,7 +30,7 @@ export const products = [
     name: "Multipurpose Elastic Side-Bow Loop Belt",
     tagline: "A stylish, comfortable waist accessory that adjusts with you.",
     price: 349,
-    image: "/images/belt-2.webp",
+    image: "/images/belt-4.webp",
     gallery: [
       "/images/belt-1.webp",
       "/images/belt-2.webp",
@@ -54,7 +54,7 @@ export const products = [
     name: "Umbrella Drip Cover",
     tagline: "Keeps your floors dry by collecting water from wet umbrellas.",
     price: 249,
-    image: "/images/umbrella-2.webp",
+    image: "/images/umbrella-5.webp",
     gallery: [
       "/images/umbrella-1.webp",
       "/images/umbrella-2.webp",
@@ -78,7 +78,7 @@ export const products = [
     name: "Water Bottle Carry Handle",
     tagline: "A universal handle for easy, comfortable carrying — anywhere.",
     price: 199,
-    image: "/images/bottle-2.webp",
+    image: "/images/bottle-5.webp",
     gallery: [
       "/images/bottle-1.webp",
       "/images/bottle-2.webp",

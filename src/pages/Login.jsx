@@ -70,10 +70,22 @@ export default function Login() {
       <div className="grid overflow-hidden rounded-2xl border border-line bg-cream shadow-sm md:grid-cols-2">
         {/* LEFT — editorial panel */}
         <div className="relative hidden min-h-[640px] md:block">
-          <img src="/images/login.webp" alt="The NEXORA collection" className="absolute inset-0 h-full w-full object-cover" />
-          {/* cream fades behind the text at the top and bottom, so it stays readable over the photo */}
-          <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-cream via-cream/85 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-cream via-cream/85 to-transparent" />
+          {/*
+            The whole photo is shown at the panel's full width, centred vertically,
+            so all five products are visible. Its top and bottom fade into the cream
+            panel, and the text above and below sits over those faded edges.
+          */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2">
+            <img
+              src="/images/login.webp"
+              alt="The NEXORA collection"
+              width="1200"
+              height="960"
+              className="h-auto w-full"
+            />
+            <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-cream via-cream/70 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-cream to-transparent" />
+          </div>
           <div className="relative flex h-full flex-col justify-between p-10">
             <div>
               <h2 className="font-display text-4xl leading-tight text-ink">

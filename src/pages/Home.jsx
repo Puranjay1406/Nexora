@@ -31,26 +31,36 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-6 py-10 md:py-14">
         {/*
           The text is always laid over the photo.
-          sm and up: it sits on the photo's empty left wall.
-          Phones: there is no room beside the products, so the banner grows taller,
-          the photo sits at the bottom, and its top fades into a wall-coloured
-          background that the text sits on.
+          Laptops (lg and up): the whole photo is shown and the text sits on its
+          empty left wall.
+          Phones and tablets: there is not enough empty wall beside the products,
+          so the banner grows taller. The photo sits at the bottom, its top edge
+          fades into a background matched to the photo's wall colours, and the
+          text sits on that. Phones also zoom the photo in on the products.
+          If the hero photo changes, the wall colours below need re-matching.
         */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#d8c7b7] via-[#e6d9cc] via-65% to-[#d3c4ae] sm:bg-none">
-          <img
-            src="/images/hero.webp"
-            alt="The NEXORA collection"
-            fetchPriority="high"
-            className="absolute inset-x-0 bottom-0 h-[260px] w-full object-cover object-[85%_center] [mask-image:linear-gradient(to_bottom,transparent,black_3rem)] sm:static sm:h-[340px] sm:object-center sm:[mask-image:none] md:h-[460px]"
-          />
-          <div className="relative px-7 pb-[190px] pt-9 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-0">
-            <div className="sm:max-w-md sm:px-8 md:px-14">
-              <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-4xl md:text-5xl">
+        <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(to_right,#e0c7b4,#f1dfd0_54%,#ebd7c7)] sm:bg-[linear-gradient(to_right,#d8bea7,#e0c7b4_25%,#f1dfd0_63%,#ebd7c7)] lg:bg-none">
+          {/* the photo: zoomed in on phones, full width on tablets, the whole banner on laptops */}
+          <div className="absolute bottom-0 right-[-7.5%] w-[150%] sm:right-0 sm:w-full lg:static">
+            <img
+              src="/images/hero.webp"
+              alt="The NEXORA collection"
+              width="1774"
+              height="887"
+              fetchPriority="high"
+              className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,black_1.25rem)] lg:aspect-[2/1] lg:object-cover lg:[mask-image:none]"
+            />
+            {/* phones and tablets: melt the plant in the photo's top-right corner into the wall colour */}
+            <div className="absolute right-0 top-0 h-[26%] w-[27%] bg-gradient-to-b from-[#ebd7c7] to-transparent [mask-image:linear-gradient(to_right,transparent,black_25%)] lg:hidden" />
+          </div>
+          <div className="relative px-7 pb-[66%] pt-9 sm:px-8 sm:pb-[21%] md:px-14 md:pt-11 lg:absolute lg:inset-0 lg:flex lg:items-center lg:p-0">
+            <div className="lg:max-w-md lg:px-14">
+              <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-4xl lg:text-5xl">
                 Everyday Essentials,
                 <br />
                 Smarter Living.
               </h1>
-              <p className="mt-4 leading-relaxed text-ink/75 sm:mt-5 sm:max-w-[15rem] sm:text-muted md:max-w-[17rem] lg:max-w-sm">
+              <p className="mt-4 leading-relaxed text-ink/75 sm:mt-5 sm:max-w-[15rem] md:max-w-[17rem] lg:text-muted xl:max-w-sm">
                 Five thoughtfully designed products that bring convenience,
                 style, and efficiency to your daily life.
               </p>
